@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Stripe Test Integration</title>
+        <style>
+            body {
+                font-family: sans-serif;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 100vh;
+                margin: 0;
+            }
+            button {
+                background-color: #635bff;
+                color: white;
+                border: none;
+                padding: 12px 24px;
+                font-size: 16px;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            button:hover {
+                background-color: #4b45cc;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Simple Stripe Test Store</h1>
+        <p>Product: Example Product — <strong>$20.00</strong></p>
+        <button id="checkout-button">Purchase</button>
+
+        <script>
+            const button = document.getElementById("checkout-button");
+            button.addEventListener("click", async () => {
+                // Call your backend route to generate the checkout session
+                const response = await fetch("/create-checkout-session", {
+                    method: "POST",
+                });
+                const session = await response.json();
+
+                if (session.url) {
+                    // Open the Checkout Session URL to complete the payment
+                    window.location.href = session.url;
+                } else {
+                    alert("Failed to initiate checkout session.");
+                }
+            });
+        </script>
+    </body>
+</html>
